@@ -4,7 +4,7 @@
 
 # Stata Workbench Shared Session (Next)
 
-**The development line of Stata Workbench Shared Session: up to five isolated Stata sessions, token-authenticated agent access, and agent file edits that wait for your Accept in a diff.**
+**The development line of Stata Workbench Shared Session: up to five isolated Stata sessions, token-authenticated agent access, and agent edits to `.do`, `.ado` and `.mata` files, proposed through the extension, that wait for your Accept in a diff.**
 
 [![Public Release Checks](https://github.com/lzhs1995/stata-workbench-next/actions/workflows/release-checks.yml/badge.svg?branch=main)](https://github.com/lzhs1995/stata-workbench-next/actions/workflows/release-checks.yml)
 [![Pre-release v0.2.0-next.6](https://img.shields.io/badge/pre--release-v0.2.0--next.6-555)](https://github.com/lzhs1995/stata-workbench-next/releases/tag/v0.2.0-next.6)

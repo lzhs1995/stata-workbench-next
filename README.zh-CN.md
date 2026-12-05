@@ -4,7 +4,7 @@
 
 # Stata Workbench 共享会话（Next）
 
-**Stata Workbench Shared Session 的开发线：最多 5 个相互隔离的 Stata 会话、用 token 鉴权的 agent 访问，以及要等你在 diff 里点 Accept 才写入的 agent 改稿。**
+**Stata Workbench Shared Session 的开发线：最多 5 个相互隔离的 Stata 会话、用 token 鉴权的 agent 访问，以及 agent 经扩展提交的 `.do`、`.ado`、`.mata` 改稿，要等你在 diff 里点 Accept 才写入。**
 
 [![Public Release Checks](https://github.com/lzhs1995/stata-workbench-next/actions/workflows/release-checks.yml/badge.svg?branch=main)](https://github.com/lzhs1995/stata-workbench-next/actions/workflows/release-checks.yml)
 [![Pre-release v0.2.0-next.6](https://img.shields.io/badge/pre--release-v0.2.0--next.6-555)](https://github.com/lzhs1995/stata-workbench-next/releases/tag/v0.2.0-next.6)
