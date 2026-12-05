@@ -1,8 +1,23 @@
-# Stata Workbench 共享会话（Next）
-
-[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
+<div align="center">
 
 <img src="media/icon.png" alt="Stata Workbench Next 图标" width="96">
+
+# Stata Workbench 共享会话（Next）
+
+**Stata Workbench Shared Session 的开发线：最多 5 个相互隔离的 Stata 会话、用 token 鉴权的 agent 访问，以及要等你在 diff 里点 Accept 才写入的 agent 改稿。**
+
+[![Public Release Checks](https://github.com/lzhs1995/stata-workbench-next/actions/workflows/release-checks.yml/badge.svg?branch=main)](https://github.com/lzhs1995/stata-workbench-next/actions/workflows/release-checks.yml)
+[![Pre-release v0.2.0-next.6](https://img.shields.io/badge/pre--release-v0.2.0--next.6-555)](https://github.com/lzhs1995/stata-workbench-next/releases/tag/v0.2.0-next.6)
+[![License AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-39744b)](LICENSE)
+![VS Code 1.75+](https://img.shields.io/badge/VS_Code-1.75%2B-356484)
+
+[English](README.md) | 简体中文 | [繁體中文](README.zh-TW.md)
+
+[安装](#安装) · [快速上手](#快速上手) · [平台实测结果](#平台实测结果) · [已知限制](#已知限制)
+
+<!-- video:pending repo=stata-workbench-next -->
+
+</div>
 
 > **开发线。** 本仓库（`stata-workbench-next`）用来开发和测试多会话、agent 身份、
 > bridge 鉴权和经审阅的 agent 改稿。它不替换稳定版
@@ -22,6 +37,17 @@ Next 线新增：
 
 派生自 [tmonk/stata-workbench](https://github.com/tmonk/stata-workbench)
 （AGPL-3.0-or-later），见[许可](#许可)。
+
+## 项目导览
+
+| 仓库 | 角色 |
+| --- | --- |
+| [Shared Session](https://github.com/lzhs1995/stata-workbench-shared-session) | 现役运行环境与版本发布 |
+| [Operating skill](https://github.com/lzhs1995/stata-workbench-shared-session-skill) | 独立版本的 agent 操作指南与运行环境兼容检查 |
+| [Next](https://github.com/lzhs1995/stata-workbench-next) | 使用独立配置与端口的开发预览版 |
+
+三个仓库各自维护版本。请按兼容记录选用运行环境与操作 skill；Next 是独立预览版，
+不会取代现有的研究会话。
 
 ## 目录
 

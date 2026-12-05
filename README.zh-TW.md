@@ -1,8 +1,23 @@
-# Stata Workbench 共享工作階段（Next）
-
-[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
+<div align="center">
 
 <img src="media/icon.png" alt="Stata Workbench Next 圖示" width="96">
+
+# Stata Workbench 共享工作階段（Next）
+
+**Stata Workbench Shared Session 的開發線：最多 5 個彼此隔離的 Stata 工作階段、以 token 驗證的 agent 存取，以及要等你在 diff 裡按 Accept 才寫入的 agent 改稿。**
+
+[![Public Release Checks](https://github.com/lzhs1995/stata-workbench-next/actions/workflows/release-checks.yml/badge.svg?branch=main)](https://github.com/lzhs1995/stata-workbench-next/actions/workflows/release-checks.yml)
+[![Pre-release v0.2.0-next.6](https://img.shields.io/badge/pre--release-v0.2.0--next.6-555)](https://github.com/lzhs1995/stata-workbench-next/releases/tag/v0.2.0-next.6)
+[![License AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-39744b)](LICENSE)
+![VS Code 1.75+](https://img.shields.io/badge/VS_Code-1.75%2B-356484)
+
+[English](README.md) | [简体中文](README.zh-CN.md) | 繁體中文
+
+[安裝](#安裝) · [快速上手](#快速上手) · [平台實測結果](#平台實測結果) · [已知限制](#已知限制)
+
+<!-- video:pending repo=stata-workbench-next -->
+
+</div>
 
 > **開發線。** 本儲存庫（`stata-workbench-next`）用來開發和測試多工作階段、agent 身分、
 > bridge 驗證身分和經審閱的 agent 改稿。它不替換穩定版
@@ -22,6 +37,17 @@ Next 線新增：
 
 派生自 [tmonk/stata-workbench](https://github.com/tmonk/stata-workbench)
 （AGPL-3.0-or-later），見[授權條款](#授權條款)。
+
+## 專案導覽
+
+| 倉庫 | 角色 |
+| --- | --- |
+| [Shared Session](https://github.com/lzhs1995/stata-workbench-shared-session) | 現役執行環境與版本發行 |
+| [Operating skill](https://github.com/lzhs1995/stata-workbench-shared-session-skill) | 獨立版本的代理操作指南與執行環境相容檢查 |
+| [Next](https://github.com/lzhs1995/stata-workbench-next) | 使用獨立設定與連接埠的開發預覽版 |
+
+三個倉庫各自維護版本。請依相容紀錄選用執行環境與操作技能；Next 為獨立預覽版，
+不會取代現有的研究工作階段。
 
 ## 目錄
 
@@ -87,7 +113,7 @@ Next 啟動器從不選用 `17485`、`17416`、`17497`、`17507` 這幾個連接
 ```sh
 git clone https://github.com/lzhs1995/stata-workbench-next.git
 cd stata-workbench-next
-git checkout v0.2.0-next.6   # 你的 VSIX 对应的 tag
+git checkout v0.2.0-next.6   # 你的 VSIX 對應的 tag
 
 CODE="/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code"
 "$CODE" --user-data-dir ~/.stata-workbench-next/install-user-data \

@@ -1,8 +1,23 @@
-# Stata Workbench Shared Session (Next)
-
-[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
+<div align="center">
 
 <img src="media/icon.png" alt="Stata Workbench Next icon" width="96">
+
+# Stata Workbench Shared Session (Next)
+
+**The development line of Stata Workbench Shared Session: up to five isolated Stata sessions, token-authenticated agent access, and agent file edits that wait for your Accept in a diff.**
+
+[![Public Release Checks](https://github.com/lzhs1995/stata-workbench-next/actions/workflows/release-checks.yml/badge.svg?branch=main)](https://github.com/lzhs1995/stata-workbench-next/actions/workflows/release-checks.yml)
+[![Pre-release v0.2.0-next.6](https://img.shields.io/badge/pre--release-v0.2.0--next.6-555)](https://github.com/lzhs1995/stata-workbench-next/releases/tag/v0.2.0-next.6)
+[![License AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-39744b)](LICENSE)
+![VS Code 1.75+](https://img.shields.io/badge/VS_Code-1.75%2B-356484)
+
+English | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
+
+[Install](#install) · [Quick start](#quick-start) · [Platform test results](#platform-test-results) · [Known limitations](#known-limitations)
+
+<!-- video:pending repo=stata-workbench-next -->
+
+</div>
 
 > **Development line.** This repository (`stata-workbench-next`) is where multi-session
 > support, agent identity, bridge authentication and reviewed agent edits are built and
@@ -310,6 +325,8 @@ proposals) without running code.
 - The execution watchdog cancels an ordinary run that writes no log for 120 s before its first log line, or for 60 s after it (runs recognised as long tasks get 300 s and 30 min). After the first log line, CPU time used by this window's own Stata worker also counts as progress, so a quiet computation such as `bootstrap … nodots` is not cancelled at 60 s while the worker keeps computing. CPU activity is not proof of useful work: a run that loops without output can keep the session busy until its log has been silent for 30 min. Press Stop or **Stata: KILL** to end it earlier. If the worker's CPU time cannot be read and verified, the watchdog uses the log rule alone. The pre-run checkpoint is restored, but a watchdog cancel always locks the session until **Stata: KILL**. The lock reason names the stall, for example `EXEC_PRELOG_STALL (IDLE)`, and `/status.lastGuardFailure` records each cancel. `/status.watchdogCpu` shows the CPU counters, credits and failed samples by kind for the running guard and the last agent and Terminal guards.
 - Stop pressed while the backend is still starting, before anything was sent, refuses the command (`PRE_RUN_BACKEND_START_CANCELLED`) and does not lock the session.
 - A timeout after the code was sent is reported as `EXEC_OUTCOME_UNKNOWN` with `payloadMayHaveRun: true`, because the code may still run in Stata.
+
+<a id="platform-status"></a>
 
 ## Platform test results
 
