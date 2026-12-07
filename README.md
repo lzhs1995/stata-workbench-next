@@ -15,7 +15,10 @@ English | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
 
 [Install](#install) · [Quick start](#quick-start) · [Platform test results](#platform-test-results) · [Known limitations](#known-limitations)
 
-<!-- video:pending repo=stata-workbench-next -->
+<a href="https://www.youtube.com/watch?v=tabven3H5X4"><img src="https://i.ytimg.com/vi/tabven3H5X4/maxresdefault.jpg" alt="Watch the Next development preview" width="560"></a>
+<br><sub>Can two Stata sessions run at once? Stata Workbench Next development preview (1:36) · English / 繁體中文 captions · synthetic data</sub>
+
+[Watch the Next development preview](https://www.youtube.com/watch?v=tabven3H5X4) to see two named Stata sessions run concurrently on separate ports and keep their datasets independent.
 
 </div>
 

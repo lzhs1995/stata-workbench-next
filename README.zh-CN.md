@@ -15,7 +15,10 @@
 
 [安装](#安装) · [快速上手](#快速上手) · [平台实测结果](#平台实测结果) · [已知限制](#已知限制)
 
-<!-- video:pending repo=stata-workbench-next -->
+<a href="https://www.youtube.com/watch?v=tabven3H5X4"><img src="https://i.ytimg.com/vi/tabven3H5X4/maxresdefault.jpg" alt="观看 Next 开发线预览" width="560"></a>
+<br><sub>两个 Stata 会话能同时跑吗？Stata Workbench Next 开发线预览（1:36）· 英文 / 繁体中文字幕 · 合成数据</sub>
+
+[观看 Next 开发线预览](https://www.youtube.com/watch?v=tabven3H5X4)，看两个具名 Stata 会话如何通过不同端口并行运行，并各自保留自己的数据集。
 
 </div>
 
