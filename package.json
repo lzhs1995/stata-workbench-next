@@ -239,7 +239,7 @@
   },
   "overrides": {
     "@azure/identity": "4.13.0",
-    "minimatch": "11.0.3",
+    "minimatch": "11.0.10",
     "uuid": "11.1.1"
   }
 }
