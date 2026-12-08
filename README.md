@@ -68,6 +68,8 @@ preview and does not replace an existing research session.
 - [Install](#install) ([macOS](#macos), [Windows](#windows))
 - [Quick start](#quick-start)
 - [Features](#features)
+- [Architecture](#architecture)
+- [Related projects](#related-projects)
 - [Platform test results](#platform-test-results)
 - [Known limitations](#known-limitations)
 - [Troubleshooting](#troubleshooting)
@@ -288,6 +290,35 @@ proposals) without running code.
 
 ## Features
 
+<p align="center"><img src=".github/assets/features-overview.png" width="100%" alt="Figure 1: two VS Code windows, demo-a and demo-b, run the same experiment; numbered marks show the window titles, the agent run card in each Stata Terminal, the outputs N=3 first=1 and N=5 first=10, the client run markers, the Terminal command line with Stop and the status bar"></p>
+<p align="center">Figure 1. Features overview (frames from the 2026-12-07 recording of v0.2.0-next.6 on macOS, synthetic data)</p>
+
+The numbers match Figure 1.
+
+1. **Two named sessions.** demo-a and demo-b each have their own VS Code
+   window, port (17601 and 17602) and Stata backend. See
+   [Several sessions](#several-sessions).
+2. **An agent run in the person's Terminal.** The agent's run streams into the
+   session's Stata Terminal; its output card shows the return code, the run
+   time and a Log button. See
+   [One visible session for a person and agents](#one-visible-session-for-a-person-and-agents).
+3. **Same command, separate data.** `display "N=" _N " first=" score[1]`
+   returns `N=3 first=1` in demo-a and `N=5 first=10` in demo-b. In panel b
+   each job first waited for the other job's marker file, then reported its own
+   mean (2 and 30).
+4. **Run markers.** The agent client adds `___VERIFIED_CLIENT_<token>___` to
+   each request and accepts the run only when that marker and
+   `___CODEX_RUN_DONE_<runId>___` are both in the raw log. See
+   [Quick start](#quick-start).
+5. **Terminal command line.** The person can type a command here; the square
+   button is **Stop**. See [Stop, recovery and locking](#stop-recovery-and-locking).
+6. **Status bar.** **Stata: BUSY** during a run and **Stata: IDLE** when the
+   session is ready (panel c); **Stata: KILL** unlocks a locked session.
+
+[Bridge authentication](#bridge-authentication) and
+[reviewed agent edits](#reviewed-agent-edits-to-stata-files) are not visible in
+this recording; Figure 2 shows where they sit.
+
 ### One visible session for a person and agents
 
 - The editor commands are unchanged: **Run Current File** (`Ctrl+Shift+D`, macOS `Cmd+Shift+D`), **Run Selection/Current Line** (`Ctrl+Shift+Enter` / `Cmd+Shift+Enter`), **Open Interactive Terminal** (`Ctrl+Shift+C` / `Cmd+Shift+C`), **View Data**, the Stata Graphs panel and the Data Browser.
@@ -328,6 +359,112 @@ proposals) without running code.
 - The execution watchdog cancels an ordinary run that writes no log for 120 s before its first log line, or for 60 s after it (runs recognised as long tasks get 300 s and 30 min). After the first log line, CPU time used by this window's own Stata worker also counts as progress, so a quiet computation such as `bootstrap … nodots` is not cancelled at 60 s while the worker keeps computing. CPU activity is not proof of useful work: a run that loops without output can keep the session busy until its log has been silent for 30 min. Press Stop or **Stata: KILL** to end it earlier. If the worker's CPU time cannot be read and verified, the watchdog uses the log rule alone. The pre-run checkpoint is restored, but a watchdog cancel always locks the session until **Stata: KILL**. The lock reason names the stall, for example `EXEC_PRELOG_STALL (IDLE)`, and `/status.lastGuardFailure` records each cancel. `/status.watchdogCpu` shows the CPU counters, credits and failed samples by kind for the running guard and the last agent and Terminal guards.
 - Stop pressed while the backend is still starting, before anything was sent, refuses the command (`PRE_RUN_BACKEND_START_CANCELLED`) and does not lock the session.
 - A timeout after the code was sent is reported as `EXEC_OUTCOME_UNKNOWN` with `payloadMayHaveRun: true`, because the code may still run in Stata.
+
+## Architecture
+
+<p align="center"><img src=".github/assets/architecture.png" width="100%" alt="Figure 2: tools/stata_session.py opens a named session; inside its VS Code window the person's editor commands go to the execution control in dist/extension.js, which starts the session's private mcp-stata copy over stdio; the agent client reads the token from the session registry, checks identity and sends one POST to the loopback bridge; diff review, event log, workspace files and receipts"></p>
+<p align="center">Figure 2. Architecture and technical routes of Stata Workbench Next (v0.2.0-next.6)</p>
+
+Each box in Figure 2 is a real file, endpoint or process of v0.2.0-next.6.
+Colours follow the legend; solid arrows are requests and dashed arrows are
+results or reads.
+
+- **Opening a session (2).** `tools/stata_session.py open <name>` creates
+  `~/.stata-workbench-next/profiles/<name>/`, picks a free port in
+  `17601`–`17620`, writes the profile's `settings.json` and `mcp.json`, copies
+  the Stata service runtime into the profile (APFS clone on macOS, full copy on
+  Windows) and starts one VS Code window. A sixth live session is refused with
+  `SESSION_LIMIT`.
+- **Person (1 → 3 → 8 → 9).** Editor commands and the Terminal command line go
+  to the execution control in `dist/extension.js` (3). It keeps one queue per
+  session, saves a pre-run checkpoint before an agent run, and handles Stop,
+  **Stata: KILL**, recovery and locking. Its MCP client (8) starts the
+  session's own runtime copy over stdio (`runtime/bin/python3 -m mcp_stata`,
+  from `mcp.json`), and `mcp-stata` 1.26.1 drives the licensed Stata through
+  `pystata` (9). Output returns to the Terminal.
+- **Agent (6 → 4 → 3).** `tools/shared_stata.py` selects the session
+  (`--session <name>` when several are live) and reads its token from the
+  session registry (5). With `tools/verified_workbench.py` it checks that the
+  registry record, `GET /status` and the installed bundle agree, then sends one
+  `POST /run-command` to the bridge on `127.0.0.1:<port>` (4). The bridge
+  requires the Bearer token, the exact `Host` header and no `Origin` header,
+  and puts the run in the same queue as the person's runs. The client writes a
+  receipt folder (12).
+- **Agent edits (4 → 7 → 11).** `POST /propose-edit` opens a diff with
+  **Accept** and **Reject** (7). The workspace file (11) is written only after
+  Accept and only if its SHA-256 has not changed; the old version goes to
+  `~/.stata-workbench-next/edit-snapshots/`.
+- **Event log (10).** Each session appends who ran what, Stops, refusals and
+  edit proposals to `runs/<sessionId>/events.jsonl`; `shared_stata.py --events 0`
+  reads it through `GET /events`.
+
+Every other session has the same parts with its own window, port, registry
+file, runtime copy, checkpoints and event log. The bridge listens on loopback
+only. The editable SVG sources of Figures 2 and 3 are in `.github/assets/`.
+
+## Related projects
+
+Next is the development line of
+[stata-workbench-shared-session](https://github.com/lzhs1995/stata-workbench-shared-session),
+the stable release by the same author. Version 0.2.0-next.1 forked the stable
+release's rc.7.45 runtime, so both lines share their code history and their
+origin in tmonk/stata-workbench. Neither repository is a GitHub fork.
+
+<p align="center"><img src=".github/assets/related-projects.png" width="100%" alt="Figure 3: Next forked the rc.7.45 code of the stable release; tmonk/stata-workbench is the code origin of both lines; tmonk/mcp-stata runs as the Stata service, one private copy per session; hanlulong/stata-mcp is a design comparison; SAiO's README structure was referenced without copying code"></p>
+<p align="center">Figure 3. Relationships with the stable release and similar projects (checked 2026-12-08)</p>
+
+| Project | Relationship |
+| --- | --- |
+| [lzhs1995/stata-workbench-shared-session](https://github.com/lzhs1995/stata-workbench-shared-session) | Stable release by the same author. Next forked its rc.7.45 runtime in 0.2.0-next.1; see [Relationship to the stable release](#relationship-to-the-stable-release) |
+| [tmonk/stata-workbench](https://github.com/tmonk/stata-workbench) | Code origin. Like the stable release, Next is a derivative distribution of it under AGPL-3.0-or-later, not a GitHub fork. The Stata Terminal, Data Browser, `stata-workbench.*` commands and `stataMcp.*` settings come from it |
+| [tmonk/mcp-stata](https://github.com/tmonk/mcp-stata) | The Stata service. Each Next session runs its own copy of `mcp-stata` 1.26.1 |
+| [hanlulong/stata-mcp](https://github.com/hanlulong/stata-mcp) | Design comparison, credited in [NOTICE](NOTICE). tmonk/stata-workbench credits portions derived from it |
+| [ZihaoVistonWang/stata-all-in-one](https://github.com/ZihaoVistonWang/stata-all-in-one) (SAiO) | Competing extension. The Features, Architecture and Related projects sections of this README follow its README structure. No code was copied |
+
+### What they share
+
+- tmonk/stata-workbench, hanlulong/stata-mcp and SAiO are VS Code extensions
+  that run a local, licensed Stata from the editor; tmonk/mcp-stata is the
+  Python MCP service behind tmonk/stata-workbench and this project.
+- Each extension shows Stata output inside VS Code, has a data viewer and
+  displays graphs, and each lets AI agents run Stata.
+- With tmonk/stata-workbench this project also shares the `mcp-stata` backend,
+  the Terminal and Data Browser, the `stataMcp.*` settings and the AGPL licence.
+
+### Where they differ
+
+| | This project (Next) | tmonk/stata-workbench | hanlulong/stata-mcp | SAiO |
+| --- | --- | --- | --- | --- |
+| License | AGPL-3.0-or-later | AGPL-3.0 | MIT | MIT (`LICENSE.md`) |
+| GitHub stars (2026-12-08) | 0 | 33 | 538 | 51 |
+| Last commit on the default branch | this repository | 2026-05-10 | 2026-11-07 | 2026-11-27 |
+| Install | VSIX from GitHub Releases (pre-release) | VS Code Marketplace, Open VSX | VS Code Marketplace, Open VSX, GitHub Releases | VS Code Marketplace, Open VSX, GitHub Releases |
+| Platforms (as documented) | macOS and Windows tested; Linux not verified | macOS, Windows, Linux | Windows, macOS, Linux | macOS, Windows; Linux through Remote-SSH (x86_64, Embedded Console only) |
+| Stata backend | A private copy of `mcp-stata` 1.26.1 per session (`pystata`) | `mcp-stata` through `uvx` | MCP server run by the extension (needs `uv`) | Node.js worker and C++ addon that load the Stata library |
+| How an agent runs Stata | `tools/shared_stata.py` → token-authenticated loopback bridge → a named session already open in the editor | The agent's MCP client starts its own stdio `mcp-stata` | MCP over HTTP at `localhost:4000`; named sessions get isolated workers, and requests without a session id use the default session | AI Skill: a Rust service whose runtime is independent of the extension |
+| Editor language support | None; pair it with a Stata language extension | Syntax highlighting | Syntax highlighting | Highlighting, completion, hover help, outline |
+| Data viewer | Data Browser | Data Browser (Apache Arrow) | Data Viewer with an `if` filter | Data Viewer; also opens `.dta` files without Stata |
+| Graphs | Stata Graphs panel | Graph artifact cards | VS Code panel or browser | In the Embedded Console |
+
+What this project adds: up to five named sessions side by side, each with its
+own window, port and runtime copy; a token-authenticated bridge with an
+identity check before each agent run; agent edits that are written only after
+**Accept**; a Stop that restores the pre-run checkpoint or locks the session;
+one POST per run and a receipt per run. It is tested on macOS and Windows with
+licensed Stata ([Platform test results](#platform-test-results)).
+
+What it lacks: editor language features (highlighting, completion, outline,
+hover help), a Marketplace or Open VSX listing, a stable release and Linux
+testing. Each session runs its own VS Code and Stata, and runs in one session
+take turns.
+
+Sources, read on 2026-12-08: the README, LICENSE and repository metadata of
+[tmonk/stata-workbench](https://github.com/tmonk/stata-workbench#readme),
+[tmonk/mcp-stata](https://github.com/tmonk/mcp-stata#readme),
+[hanlulong/stata-mcp](https://github.com/hanlulong/stata-mcp#readme) and
+[SAiO](https://github.com/ZihaoVistonWang/stata-all-in-one#readme), and SAiO's
+[architecture notes](https://github.com/ZihaoVistonWang/stata-all-in-one/blob/main/architecture/ARCHITECTURE.md).
+Star counts change over time.
 
 <a id="platform-status"></a>
 
@@ -609,7 +746,8 @@ AGPL-3.0-or-later. Derived from
 [tmonk/stata-workbench](https://github.com/tmonk/stata-workbench). Design
 comparisons with [hanlulong/stata-mcp](https://github.com/hanlulong/stata-mcp)
 are acknowledged in [NOTICE](NOTICE); they are not a claim that the runtimes are
-interchangeable. See [LICENSE](LICENSE) and [SECURITY.md](SECURITY.md).
+interchangeable. NOTICE also credits the README structure of
+[SAiO](https://github.com/ZihaoVistonWang/stata-all-in-one); no code was copied. See [LICENSE](LICENSE) and [SECURITY.md](SECURITY.md).
 
 Stata, Stata licenses, credentials and data are not included. The bridge
 listens on `127.0.0.1` only; it is not a remote or multi-user service.

@@ -15,6 +15,15 @@ This project also incorporates design comparisons, compatibility lessons, or sep
   License: MIT
   Copyright (c) 2025 Lu Han
 
+The README of this project (its Features, Architecture and Related projects
+sections) follows the README structure of the following project. No code was
+copied from it.
+
+- ZihaoVistonWang/stata-all-in-one (Stata All in One, SAiO)
+  Homepage: https://github.com/ZihaoVistonWang/stata-all-in-one
+  License: MIT (LICENSE.md)
+  Copyright (c) 2026 Zihao Viston Wang
+
 No Stata binaries, Stata license files, private research datasets, or private research outputs are included in this repository.
 
 Stata is a trademark of StataCorp LLC. This project is not affiliated with or endorsed by StataCorp LLC.

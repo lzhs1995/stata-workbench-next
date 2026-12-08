@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="960" viewBox="0 0 1400 960">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#374151"/></marker><marker id="ah-dark" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2937"/></marker><marker id="ah-grey" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#15803d"/></marker><marker id="ah-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker><marker id="ah-purple" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/></marker></defs>
+<rect width="1400" height="960" fill="#ffffff"/>
+<text x="30" y="36" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" fill="#111827" text-anchor="start">Stata Workbench Next · architecture (v0.2.0-next.6)</text>
+<text x="30" y="58" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#4b5563" text-anchor="start">One named session = one VS Code window + one port + one private Stata runtime copy. Up to 5 sessions.</text>
+<rect x="40" y="90" width="300" height="46" rx="8" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="54" y="116" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">Person · keyboard and mouse</text>
+<rect x="40" y="176" width="300" height="132" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<circle cx="60" cy="197" r="12" fill="#2563eb"/>
+<text x="60" y="201.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
+<text x="80" y="202" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">Editor and panels</text>
+<text x="54" y="224" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">Run Current File, Run Selection</text>
+<text x="54" y="243" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">Stata Terminal: command line, Stop</text>
+<text x="54" y="262" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">Data Browser · Stata Graphs</text>
+<text x="54" y="281" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">status bar: BUSY / IDLE / KILL</text>
+<rect x="40" y="560" width="300" height="92" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<circle cx="60" cy="581" r="12" fill="#6d28d9"/>
+<text x="60" y="585.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">10</text>
+<text x="80" y="586" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">Event log</text>
+<text x="54" y="608" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">runs/&lt;sessionId&gt;/events.jsonl</text>
+<text x="54" y="627" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">append-only; read with --events</text>
+<rect x="40" y="690" width="300" height="92" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<circle cx="60" cy="711" r="12" fill="#6d28d9"/>
+<text x="60" y="715.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">11</text>
+<text x="80" y="716" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">Workspace files</text>
+<text x="54" y="738" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">.do · .ado · .mata, data, outputs</text>
+<text x="54" y="757" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">edited only after Accept</text>
+<rect x="388" y="170" width="604" height="570" rx="12" fill="#fafafa" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="402" y="194" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#4b5563" text-anchor="start">VS Code window · session demo-a · profiles/&lt;name&gt;/</text>
+<rect x="400" y="90" width="580" height="60" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="420" cy="111" r="12" fill="#15803d"/>
+<text x="420" y="115.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
+<text x="440" y="116" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">tools/stata_session.py  open · list · close</text>
+<text x="414" y="138" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">profile, settings.json, port 17601–17620, runtime copy, mcp.json</text>
+<rect x="400" y="212" width="280" height="210" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="420" cy="233" r="12" fill="#15803d"/>
+<text x="420" y="237.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
+<text x="440" y="238" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">Execution control</text>
+<text x="414" y="260" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">dist/extension.js</text>
+<text x="414" y="279" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">one queue per session</text>
+<text x="414" y="298" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">pre-run checkpoint</text>
+<text x="414" y="317" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">soft Stop, KILL, recovery</text>
+<text x="414" y="336" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">lock when restore fails</text>
+<text x="414" y="355" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">watchdog</text>
+<rect x="700" y="212" width="280" height="210" rx="8" fill="#cffafe" stroke="#0e7490" stroke-width="1.5"/>
+<circle cx="720" cy="233" r="12" fill="#0e7490"/>
+<text x="720" y="237.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
+<text x="740" y="238" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">Loopback bridge</text>
+<text x="714" y="260" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">127.0.0.1:&lt;port&gt;</text>
+<text x="714" y="279" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">GET  /status   /events</text>
+<text x="714" y="298" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">POST /run-command</text>
+<text x="714" y="317" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">POST /propose-edit</text>
+<text x="714" y="336" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">POST /soft-stop</text>
+<text x="714" y="355" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">POST /force-reset …</text>
+<text x="714" y="374" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">Bearer token, exact Host,</text>
+<text x="714" y="393" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">no Origin</text>
+<rect x="400" y="450" width="280" height="120" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<circle cx="420" cy="471" r="12" fill="#2563eb"/>
+<text x="420" y="475.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">7</text>
+<text x="440" y="476" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">Diff review</text>
+<text x="414" y="498" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">Accept / Reject</text>
+<text x="414" y="517" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">writes only if SHA unchanged</text>
+<text x="414" y="536" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">old version to edit-snapshots/</text>
+<rect x="700" y="450" width="280" height="120" rx="8" fill="#cffafe" stroke="#0e7490" stroke-width="1.5"/>
+<circle cx="720" cy="471" r="12" fill="#0e7490"/>
+<text x="720" y="475.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">8</text>
+<text x="740" y="476" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">MCP client (stdio)</text>
+<text x="714" y="498" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">runtime/bin/python3</text>
+<text x="714" y="517" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">-m mcp_stata</text>
+<text x="714" y="536" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">from the session's mcp.json</text>
+<rect x="400" y="600" width="580" height="120" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<circle cx="420" cy="621" r="12" fill="#c2410c"/>
+<text x="420" y="625.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">9</text>
+<text x="440" y="626" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">Private Stata runtime of this session</text>
+<text x="414" y="648" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">mcp-stata 1.26.1 copied into the profile: APFS clone on macOS, full copy on Windows</text>
+<text x="414" y="667" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">pystata drives the licensed Stata · one backend per session</text>
+<rect x="1040" y="90" width="320" height="46" rx="8" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="1054" y="116" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">AI agent · runs tools/ from the shell</text>
+<rect x="1040" y="176" width="320" height="210" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<circle cx="1060" cy="197" r="12" fill="#15803d"/>
+<text x="1060" y="201.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">6</text>
+<text x="1080" y="202" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">Agent client</text>
+<text x="1054" y="224" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">tools/shared_stata.py</text>
+<text x="1054" y="243" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">tools/verified_workbench.py</text>
+<text x="1054" y="262" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">--session &lt;name&gt; when several</text>
+<text x="1054" y="281" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">registry = /status = bundle,</text>
+<text x="1054" y="300" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">else SESSION_IDENTITY_MISMATCH</text>
+<text x="1054" y="319" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">one POST, no retry</text>
+<text x="1054" y="338" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">checks request and run markers</text>
+<rect x="1040" y="410" width="320" height="150" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<circle cx="1060" cy="431" r="12" fill="#6d28d9"/>
+<text x="1060" y="435.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">5</text>
+<text x="1080" y="436" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">Session registry</text>
+<text x="1054" y="458" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">sessions/&lt;sessionId&gt;.json</text>
+<text x="1054" y="477" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">token, port, generation, bundle SHA</text>
+<text x="1054" y="496" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">macOS 0600 · Windows ACL</text>
+<text x="1054" y="515" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">written after the bridge binds</text>
+<rect x="1040" y="600" width="320" height="150" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<circle cx="1060" cy="621" r="12" fill="#6d28d9"/>
+<text x="1060" y="625.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">12</text>
+<text x="1080" y="626" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111827" text-anchor="start">Receipt folder</text>
+<text x="1054" y="648" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">.stata-receipts/shared_&lt;id&gt;/</text>
+<text x="1054" y="667" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">request.json · wire-request.json</text>
+<text x="1054" y="686" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">response.json · run.log</text>
+<text x="1054" y="705" font-family="Menlo, Consolas, monospace" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">result.json …</text>
+<text x="1054" y="724" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">or --receipt-dir; one per call</text>
+<path d="M 190 136 L 190 176" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 340 260 L 400 260" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="362" y="252" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="middle">runs</text>
+<path d="M 400 300 L 340 300" fill="none" stroke="#374151" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="362" y="318" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="middle" font-style="italic">output</text>
+<path d="M 690 150 L 690 170" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 1200 136 L 1200 176" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 1040 250 L 980 250" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="1016" y="242" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="middle">POST</text>
+<path d="M 980 300 L 1040 300" fill="none" stroke="#374151" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="1016" y="318" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="middle" font-style="italic">result</text>
+<path d="M 700 330 L 680 330" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 540 422 L 540 450" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 660 422 L 660 436 L 840 436 L 840 450" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 860 570 L 860 600" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 800 600 L 800 570" fill="none" stroke="#374151" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<path d="M 980 400 L 1010 400 L 1010 470 L 1040 470" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 1200 410 L 1200 386" fill="none" stroke="#374151" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="1210" y="402" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="start" font-style="italic">reads token</text>
+<path d="M 1360 330 L 1385 330 L 1385 660 L 1360 660" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M 400 380 L 360 380 L 360 600 L 340 600" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="354" y="470" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="end">appends</text>
+<path d="M 400 520 L 370 520 L 370 736 L 340 736" fill="none" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="366" y="674" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#374151" text-anchor="end">Accept</text>
+<rect x="40" y="820" width="1320" height="52" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="56" y="852" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#374151" text-anchor="start">Sessions demo-b … (up to 5): the same parts with their own window, port, registry file, runtime copy, checkpoints and event log. Nothing is shared with the stable release (port 17485).</text>
+<rect x="40" y="908" width="22" height="16" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="70" y="921" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">Frontend / UI</text>
+<rect x="177.60000000000002" y="908" width="22" height="16" rx="3" fill="#cffafe" stroke="#0e7490" stroke-width="1.5"/>
+<text x="207.60000000000002" y="921" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">APIs / interfaces</text>
+<rect x="344.0" y="908" width="22" height="16" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+<text x="374.0" y="921" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">Middleware / clients</text>
+<rect x="532.0" y="908" width="22" height="16" rx="3" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
+<text x="562.0" y="921" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">Backend / execution</text>
+<rect x="712.8" y="908" width="22" height="16" rx="3" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.5"/>
+<text x="742.8" y="921" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">Data / local resources</text>
+<rect x="915.1999999999999" y="908" width="22" height="16" rx="3" fill="#f3f4f6" stroke="#4b5563" stroke-width="1.5"/>
+<text x="945.1999999999999" y="921" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">People and agents</text>
+<path d="M 1081.6 916 L 1117.6 916" stroke="#374151" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="1125.6" y="921" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">request</text>
+<path d="M 1191.6 916 L 1227.6 916" stroke="#374151" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="1235.6" y="921" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">result / read</text>
+</svg>
