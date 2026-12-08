@@ -59,6 +59,8 @@ Next 線新增：
 - [安裝](#安裝)（[macOS](#macos)、[Windows](#windows)）
 - [快速上手](#快速上手)
 - [功能](#功能)
+- [架構](#架構)
+- [相關專案](#相關專案)
 - [平台實測結果](#平台實測結果)
 - [已知限制](#已知限制)
 - [疑難排解](#疑難排解)
@@ -239,6 +241,30 @@ agent 用戶端的其他選項：`--list-sessions` 列印登錄檔；`--events 0
 
 ## 功能
 
+<p align="center"><img src=".github/assets/features-overview.png" width="100%" alt="圖 1：demo-a 與 demo-b 兩個 VS Code 視窗執行同一個實驗；編號標出視窗標題、各自 Stata Terminal 裡的 agent 執行卡片、輸出 N=3 first=1 與 N=5 first=10、用戶端執行標記、帶 Stop 的 Terminal 命令列和狀態列"></p>
+<p align="center">圖 1. 功能總覽（2026-12-07 在 macOS 上錄製 v0.2.0-next.6 的畫面影格，合成資料）</p>
+
+編號與圖 1 對應。
+
+1. **兩個具名工作階段。** demo-a 和 demo-b 各有自己的 VS Code 視窗、連接埠（17601 和
+   17602）和 Stata 後端。見[多工作階段](#多工作階段)。
+2. **agent 的執行顯示在人的 Terminal 裡。** agent 的執行即時輸出到該工作階段的 Stata
+   Terminal，輸出卡片顯示回傳碼、執行時間和 Log 按鈕。見
+   [人和 agent 共用一個看得見的工作階段](#人和-agent-共用一個看得見的工作階段)。
+3. **同一條命令，各自的資料。** `display "N=" _N " first=" score[1]` 在 demo-a 回傳
+   `N=3 first=1`，在 demo-b 回傳 `N=5 first=10`。圖中 b 欄：兩份工作先等到對方的標記
+   檔案，再各自報出平均值（2 和 30）。
+4. **執行標記。** agent 用戶端在每個請求末尾加上 `___VERIFIED_CLIENT_<token>___`，
+   只有這個標記和 `___CODEX_RUN_DONE_<runId>___` 都出現在原始記錄裡，才認定這次執行。
+   見[快速上手](#快速上手)。
+5. **Terminal 命令列。** 人可以在這裡輸入命令；方形按鈕是 **Stop**。見
+   [Stop、恢復與鎖定](#stop恢復與鎖定)。
+6. **狀態列。** 執行中顯示 **Stata: BUSY**，就緒時顯示 **Stata: IDLE**（c 欄）；
+   **Stata: KILL** 用來解鎖被鎖住的工作階段。
+
+[bridge 驗證身分](#bridge-驗證身分)和[agent 改 Stata 檔案要經人審閱](#agent-改-stata-檔案要經人審閱)
+在這段錄影裡看不到，圖 2 標出了它們的位置。
+
 ### 人和 agent 共用一個看得見的工作階段
 
 - 編輯器命令和穩定版一樣：**Run Current File**（`Ctrl+Shift+D`，macOS `Cmd+Shift+D`）、**Run Selection/Current Line**（`Ctrl+Shift+Enter` / `Cmd+Shift+Enter`）、**Open Interactive Terminal**（`Ctrl+Shift+C` / `Cmd+Shift+C`）、**View Data**、Stata Graphs 面板和 Data Browser。
@@ -279,6 +305,96 @@ agent 用戶端的其他選項：`--list-sessions` 列印登錄檔；`--events 0
 - 執行看門狗會取消沒有紀錄進展的普通執行：第一行紀錄出現前 120 s 沒動靜，或出現後 60 s 沒動靜（識別為長任務的執行分別是 300 s 和 30 分鐘）。第一行紀錄之後，本視窗自己的 Stata worker 用掉的 CPU 時間也算進展，所以像 `bootstrap … nodots` 這樣不輸出、但 worker 一直在算的命令不會在 60 s 時被取消。CPU 在跑不等於在做有用的事：一直空轉、不輸出的執行，最多能佔著工作階段到紀錄連續 30 分鐘沒動靜為止，想提前結束就按 Stop 或 **Stata: KILL**。讀不到或核實不了 worker 的 CPU 時間時，看門狗只按紀錄規則判斷。執行前檢查點會被恢復，但看門狗取消之後工作階段一律鎖住，要點 **Stata: KILL** 才能繼續。鎖定原因會寫明是哪種停頓，例如 `EXEC_PRELOG_STALL (IDLE)`；每次取消都記進 `/status.lastGuardFailure`。`/status.watchdogCpu` 給出正在執行的守衛，以及最近一次 agent 和 Terminal 守衛的 CPU 計數、算作進展的次數和按型別統計的失敗取樣。
 - 後端還在啟動、什麼都還沒發出時按 Stop，命令會被拒絕（`PRE_RUN_BACKEND_START_CANCELLED`），工作階段不會被鎖。
 - 程式碼已經發出之後才超時的，回包報 `EXEC_OUTCOME_UNKNOWN` 並帶 `payloadMayHaveRun: true`，因為程式碼在 Stata 裡可能還會執行。
+
+## 架構
+
+<p align="center"><img src=".github/assets/architecture.png" width="100%" alt="圖 2：tools/stata_session.py 開啟具名工作階段；在該工作階段的 VS Code 視窗裡，人的編輯器命令進入 dist/extension.js 的執行控制，再經 stdio 啟動本工作階段私有的 mcp-stata；agent 用戶端從登錄檔讀 token、核對身分後向回環 bridge 送出一次 POST；另有差異審閱、事件紀錄、工作區檔案和執行回執"></p>
+<p align="center">圖 2. Stata Workbench Next 的架構與技術路線（v0.2.0-next.6）</p>
+
+圖 2 的每個方框都是 v0.2.0-next.6 裡真實存在的檔案、端點或行程。顏色見圖例；實線是請求，
+虛線是結果或讀取。
+
+- **開啟工作階段（2）。** `tools/stata_session.py open <名稱>` 建立
+  `~/.stata-workbench-next/profiles/<名稱>/`，在 `17601`–`17620` 裡挑一個空閒連接埠，
+  寫入該設定的 `settings.json` 和 `mcp.json`，把 Stata 服務執行環境複製進設定目錄（macOS
+  用 APFS 複製，Windows 整份複製），再啟動一個 VS Code 視窗。第六個活著的工作階段會被拒絕
+  （`SESSION_LIMIT`）。
+- **人（1 → 3 → 8 → 9）。** 編輯器命令和 Terminal 命令列進入 `dist/extension.js` 的執行
+  控制（3）。它為每個工作階段維護一個佇列，在 agent 執行前保存執行前檢查點，並負責 Stop、
+  **Stata: KILL**、恢復和鎖定。它的 MCP 用戶端（8）經 stdio 啟動本工作階段自己的執行環境
+  副本（`runtime/bin/python3 -m mcp_stata`，來自 `mcp.json`），`mcp-stata` 1.26.1 再透過
+  `pystata` 驅動已授權的 Stata（9）。輸出回到 Terminal。
+- **agent（6 → 4 → 3）。** `tools/shared_stata.py` 先選定工作階段（有多個活著的工作階段時
+  要 `--session <名稱>`），從登錄檔（5）讀 token；再用 `tools/verified_workbench.py` 核對
+  登錄檔紀錄、`GET /status` 和已安裝的 bundle 一致，然後向 `127.0.0.1:<連接埠>` 上的
+  bridge（4）送出一次 `POST /run-command`。bridge 要求 Bearer token、`Host` 標頭完全一致、
+  不帶 `Origin` 標頭，並把這次執行放進與人的執行相同的佇列。用戶端寫一個執行回執目錄（12）。
+- **agent 改稿（4 → 7 → 11）。** `POST /propose-edit` 開啟帶 **Accept** 和 **Reject** 的
+  差異檢視（7）。只有按了 Accept、且檔案的 SHA-256 沒變，工作區檔案（11）才會被寫入；舊版本
+  存到 `~/.stata-workbench-next/edit-snapshots/`。
+- **事件紀錄（10）。** 每個工作階段把誰執行了什麼、Stop、被拒和改稿提議追加到
+  `runs/<sessionId>/events.jsonl`；`shared_stata.py --events 0` 透過 `GET /events` 讀取。
+
+其他工作階段都有同樣的部件，各用自己的視窗、連接埠、登錄檔、執行環境副本、檢查點和事件紀錄。
+bridge 只監聽回環位址。圖 2、圖 3 的可編輯 SVG 原始檔在 `.github/assets/`。
+
+## 相關專案
+
+Next 是同一作者的穩定版
+[stata-workbench-shared-session](https://github.com/lzhs1995/stata-workbench-shared-session)
+的開發線。0.2.0-next.1 從穩定版的 rc.7.45 執行環境分出，所以兩條線共用程式碼歷史，也都源自
+tmonk/stata-workbench。兩個儲存庫都不是 GitHub fork。
+
+<p align="center"><img src=".github/assets/related-projects.png" width="100%" alt="圖 3：Next 從穩定版的 rc.7.45 程式碼分出；tmonk/stata-workbench 是兩條線的程式碼來源；tmonk/mcp-stata 作為 Stata 服務執行，每個工作階段一份私有副本；hanlulong/stata-mcp 是設計對照；參考了 SAiO 的 README 結構，未複製程式碼"></p>
+<p align="center">圖 3. 與穩定版及同類專案的關係（2026-12-08 核查）</p>
+
+| 專案 | 關係 |
+| --- | --- |
+| [lzhs1995/stata-workbench-shared-session](https://github.com/lzhs1995/stata-workbench-shared-session) | 同一作者的穩定版。Next 在 0.2.0-next.1 從它的 rc.7.45 執行環境分出；見[與穩定版的關係](#與穩定版的關係) |
+| [tmonk/stata-workbench](https://github.com/tmonk/stata-workbench) | 程式碼來源。和穩定版一樣，Next 是它在 AGPL-3.0-or-later 下的衍生發行版，不是 GitHub fork。Stata Terminal、Data Browser、`stata-workbench.*` 命令和 `stataMcp.*` 設定都來自它 |
+| [tmonk/mcp-stata](https://github.com/tmonk/mcp-stata) | Stata 服務。Next 的每個工作階段各執行一份 `mcp-stata` 1.26.1 副本 |
+| [hanlulong/stata-mcp](https://github.com/hanlulong/stata-mcp) | 設計對照，在 [NOTICE](NOTICE) 裡致謝。tmonk/stata-workbench 註明其部分程式碼衍生自它 |
+| [ZihaoVistonWang/stata-all-in-one](https://github.com/ZihaoVistonWang/stata-all-in-one)（SAiO） | 競品擴充功能。本 README 的功能、架構和相關專案三節沿用了它的 README 結構，未複製程式碼 |
+
+### 相同點
+
+- tmonk/stata-workbench、hanlulong/stata-mcp 和 SAiO 都是在編輯器裡呼叫本機已授權 Stata
+  的 VS Code 擴充功能；tmonk/mcp-stata 是 tmonk/stata-workbench 和本專案背後的 Python MCP 服務。
+- 這幾個擴充功能都在 VS Code 裡顯示 Stata 輸出，都有資料檢視器、能顯示圖形，也都能讓 AI agent
+  執行 Stata。
+- 本專案和 tmonk/stata-workbench 還共用 `mcp-stata` 後端、Terminal 和 Data Browser、
+  `stataMcp.*` 設定以及 AGPL 授權條款。
+
+### 不同點
+
+| | 本專案（Next） | tmonk/stata-workbench | hanlulong/stata-mcp | SAiO |
+| --- | --- | --- | --- | --- |
+| 授權條款 | AGPL-3.0-or-later | AGPL-3.0 | MIT | MIT（`LICENSE.md`） |
+| GitHub 星數（2026-12-08） | 0 | 33 | 538 | 51 |
+| 預設分支最近提交 | 本儲存庫 | 2026-05-10 | 2026-11-07 | 2026-11-27 |
+| 安裝 | GitHub Releases 的 VSIX（預先發行） | VS Code Marketplace、Open VSX | VS Code Marketplace、Open VSX、GitHub Releases | VS Code Marketplace、Open VSX、GitHub Releases |
+| 平台（依各自文件） | macOS、Windows 已實測；Linux 未驗證 | macOS、Windows、Linux | Windows、macOS、Linux | macOS、Windows；Linux 經 Remote-SSH（x86_64，僅 Embedded Console） |
+| Stata 後端 | 每個工作階段一份私有的 `mcp-stata` 1.26.1（`pystata`） | 經 `uvx` 啟動的 `mcp-stata` | 擴充功能啟動的 MCP 伺服器（需要 `uv`） | Node.js worker 加 C++ 外掛，載入 Stata 函式庫 |
+| agent 怎麼執行 Stata | `tools/shared_stata.py` → 需 token 的回環 bridge → 編輯器裡已開啟的具名工作階段 | agent 的 MCP 用戶端自己啟動一個 stdio `mcp-stata` | 經 `localhost:4000` 的 HTTP 走 MCP；具名工作階段各有獨立 worker，不帶 session id 的請求進入預設工作階段 | AI Skill：一個 Rust 服務，執行環境獨立於擴充功能 |
+| 編輯器語言支援 | 無；請搭配 Stata 語言擴充功能 | 語法醒目提示 | 語法醒目提示 | 醒目提示、自動完成、懸停說明、大綱 |
+| 資料檢視器 | Data Browser | Data Browser（Apache Arrow） | 帶 `if` 篩選的 Data Viewer | Data Viewer；不開 Stata 也能開啟 `.dta` |
+| 圖形 | Stata Graphs 面板 | 圖形產物卡片 | VS Code 面板或瀏覽器 | 在 Embedded Console 裡 |
+
+本專案多出的：最多五個具名工作階段並排執行，各有自己的視窗、連接埠和執行環境副本；需要 token
+的 bridge，每次 agent 執行前核對身分；agent 改稿要按 **Accept** 才寫入；Stop 會恢復執行前
+檢查點，恢復不了就鎖住工作階段；每次執行只送出一次 POST，並留一份執行回執。已在 macOS 和
+Windows 上用已授權的 Stata 實測（[平台實測結果](#平台實測結果)）。
+
+本專案欠缺的：編輯器語言功能（醒目提示、自動完成、大綱、懸停說明）、Marketplace 或 Open VSX
+上架、穩定版本和 Linux 測試。每個工作階段各自執行一套 VS Code 和 Stata，同一工作階段裡的執行
+輪流進行。
+
+資料來源（2026-12-08 閱讀）：[tmonk/stata-workbench](https://github.com/tmonk/stata-workbench#readme)、
+[tmonk/mcp-stata](https://github.com/tmonk/mcp-stata#readme)、
+[hanlulong/stata-mcp](https://github.com/hanlulong/stata-mcp#readme) 和
+[SAiO](https://github.com/ZihaoVistonWang/stata-all-in-one#readme) 的 README、LICENSE 與儲存庫
+中繼資料，以及 SAiO 的[架構說明](https://github.com/ZihaoVistonWang/stata-all-in-one/blob/main/architecture/ARCHITECTURE.md)。
+星數會隨時間變化。
 
 ## 平台實測結果
 
@@ -528,6 +644,7 @@ pre-flight 補丁測試只接受未打補丁或恰好打過一次補丁的本機
 
 AGPL-3.0-or-later。派生自 [tmonk/stata-workbench](https://github.com/tmonk/stata-workbench)。
 與 [hanlulong/stata-mcp](https://github.com/hanlulong/stata-mcp) 的設計比較在 [NOTICE](NOTICE) 裡致謝，
-這並不表示兩者的執行環境可以互換。見 [LICENSE](LICENSE) 和 [SECURITY.md](SECURITY.md)。
+這並不表示兩者的執行環境可以互換。NOTICE 也致謝了 [SAiO](https://github.com/ZihaoVistonWang/stata-all-in-one)
+的 README 結構，未複製其程式碼。見 [LICENSE](LICENSE) 和 [SECURITY.md](SECURITY.md)。
 
 不包含 Stata、Stata 授權、憑據或資料。bridge 只監聽 `127.0.0.1`，不是遠端服務，也不是多使用者服務。

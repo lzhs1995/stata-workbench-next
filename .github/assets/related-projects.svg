@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="710" viewBox="0 0 1400 710">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#374151"/></marker><marker id="ah-dark" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f2937"/></marker><marker id="ah-grey" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/></marker><marker id="ah-green" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#15803d"/></marker><marker id="ah-blue" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker><marker id="ah-purple" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/></marker></defs>
+<rect width="1400" height="710" fill="#ffffff"/>
+<text x="30" y="36" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="bold" fill="#111827" text-anchor="start">How Stata Workbench Next relates to the stable release and to similar projects (checked 2026-12-08)</text>
+<rect x="30" y="64" width="1340" height="230" rx="14" fill="#fffbf5" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="50" y="90" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#9a3412" text-anchor="start">Same author: the stable release and its development line</text>
+<rect x="30" y="330" width="1340" height="290" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="50" y="606" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#475569" text-anchor="start">Similar projects: VS Code extensions or services that let a person and AI agents run Stata</text>
+<rect x="60" y="110" width="400" height="150" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+<text x="76" y="138" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#111827" text-anchor="start">lzhs1995/stata-workbench-shared-session</text>
+<text x="76" y="160" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#475569" text-anchor="start">AGPL-3.0-or-later · ★ 1 · stable release line</text>
+<text x="76" y="184" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">one visible session per profile</text>
+<text x="76" y="203" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">bridge port 17485</text>
+<text x="76" y="222" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">use it for research work</text>
+<rect x="560" y="104" width="420" height="172" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-width="3"/>
+<text x="576" y="132" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#111827" text-anchor="start">This project: stata-workbench-next</text>
+<text x="576" y="154" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#475569" text-anchor="start">AGPL-3.0-or-later · ★ 0 · pre-release v0.2.0-next.6</text>
+<text x="576" y="178" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">up to 5 named sessions, ports 17601–17620</text>
+<text x="576" y="197" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">a private Stata runtime copy per session</text>
+<text x="576" y="216" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">token-authenticated loopback bridge</text>
+<text x="576" y="235" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">agent edits wait for Accept in a diff</text>
+<rect x="50" y="380" width="310" height="150" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+<text x="66" y="408" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#111827" text-anchor="start">tmonk/stata-workbench</text>
+<text x="66" y="430" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#475569" text-anchor="start">AGPL-3.0 · ★ 33 · last commit 2026-05-10</text>
+<text x="66" y="454" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">Stata Terminal, Data Browser,</text>
+<text x="66" y="473" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">highlighting; agents start their</text>
+<text x="66" y="492" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">own stdio mcp-stata</text>
+<rect x="380" y="380" width="300" height="150" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+<text x="396" y="408" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#111827" text-anchor="start">tmonk/mcp-stata</text>
+<text x="396" y="430" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#475569" text-anchor="start">AGPL-3.0 · ★ 92 · last commit 2026-05-11</text>
+<text x="396" y="454" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">Python MCP server for Stata</text>
+<text x="396" y="473" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">(pystata)</text>
+<rect x="700" y="380" width="320" height="150" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+<text x="716" y="408" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#111827" text-anchor="start">hanlulong/stata-mcp</text>
+<text x="716" y="430" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#475569" text-anchor="start">MIT · ★ 538 · last commit 2026-11-07</text>
+<text x="716" y="454" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">MCP over HTTP at localhost:4000</text>
+<text x="716" y="473" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">named sessions get isolated</text>
+<text x="716" y="492" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">workers</text>
+<rect x="1040" y="380" width="320" height="150" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.6"/>
+<text x="1056" y="408" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#111827" text-anchor="start">ZihaoVistonWang/stata-all-in-one</text>
+<text x="1056" y="430" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#475569" text-anchor="start">SAiO · MIT · ★ 51 · last commit 2026-11-27</text>
+<text x="1056" y="454" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">embedded console, outline,</text>
+<text x="1056" y="473" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">completion, .dta viewer;</text>
+<text x="1056" y="492" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#1f2937" text-anchor="start">AI Skill is a separate Rust service</text>
+<path d="M 460 185 L 560 185" fill="none" stroke="#1f2937" stroke-width="2.6" marker-end="url(#ah-dark)"/>
+<text x="510" y="214" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2937" text-anchor="middle">rc.7.45 code</text>
+<text x="510" y="231" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2937" text-anchor="middle">forked into Next</text>
+<text x="510" y="248" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2937" text-anchor="middle">(0.2.0-next.1)</text>
+<path d="M 200 380 L 200 260" fill="none" stroke="#1f2937" stroke-width="2.6" marker-end="url(#ah-dark)"/>
+<text x="212" y="310" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2937" text-anchor="start">code origin of both lines;</text>
+<text x="212" y="327" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2937" text-anchor="start">not a GitHub fork</text>
+<path d="M 600 380 L 600 276" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#ah-green)"/>
+<text x="612" y="310" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#15803d" text-anchor="start">Stata service: 1.26.1,</text>
+<text x="612" y="327" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#15803d" text-anchor="start">a private copy per session</text>
+<path d="M 840 380 L 840 276" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#ah-blue)"/>
+<text x="852" y="310" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#2563eb" text-anchor="start">design comparison</text>
+<text x="852" y="327" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#2563eb" text-anchor="start">(credited in NOTICE)</text>
+<path d="M 1200 380 L 1200 190 L 980 190" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="2 5" stroke-linecap="round" marker-end="url(#ah-purple)"/>
+<text x="1212" y="230" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#7c3aed" text-anchor="start">README structure</text>
+<text x="1212" y="247" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#7c3aed" text-anchor="start">referenced;</text>
+<text x="1212" y="264" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#7c3aed" text-anchor="start">no code copied</text>
+<path d="M 860 530 L 860 556 L 200 556 L 200 530" fill="none" stroke="#6b7280" stroke-width="1.6" marker-end="url(#ah-grey)"/>
+<text x="530" y="576" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" fill="#6b7280" text-anchor="middle">tmonk/stata-workbench credits portions derived from stata-mcp</text>
+<path d="M 30 678 L 70 678" fill="none" stroke="#1f2937" stroke-width="2.6" marker-end="url(#ah-dark)"/>
+<text x="80" y="683" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">code derived from</text>
+<path d="M 227.3 678 L 267.3 678" fill="none" stroke="#6b7280" stroke-width="1.6" marker-end="url(#ah-grey)"/>
+<text x="277.3" y="683" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">derivation credited by that project</text>
+<path d="M 548.8 678 L 588.8 678" fill="none" stroke="#15803d" stroke-width="2.2" marker-end="url(#ah-green)"/>
+<text x="598.8" y="683" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">runs as the Stata service</text>
+<path d="M 801.3 678 L 841.3 678" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#ah-blue)"/>
+<text x="851.3" y="683" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">design comparison</text>
+<path d="M 998.5999999999999 678 L 1038.6 678" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="2 5" stroke-linecap="round" marker-end="url(#ah-purple)"/>
+<text x="1048.6" y="683" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1f2937" text-anchor="start">README structure referenced, no code copied</text>
+</svg>
