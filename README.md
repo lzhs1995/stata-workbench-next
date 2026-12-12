@@ -13,7 +13,7 @@
 
 English | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
 
-[Install](#install) · [Quick start](#quick-start) · [Platform test results](#platform-test-results) · [Known limitations](#known-limitations)
+[Install](#install) · [Quick start](#quick-start) · [Platform test results](#platform-test-results) · [Known limitations](#known-limitations) · [Changelog](#changelog) · [Citation](#citation) · [Star History](#star-history)
 
 <a href="https://www.youtube.com/watch?v=tabven3H5X4"><img src="https://i.ytimg.com/vi/tabven3H5X4/maxresdefault.jpg" alt="Watch the Next development preview" width="560"></a>
 <br><sub>Can two Stata sessions run at once? Stata Workbench Next development preview (1:36) · English / 繁體中文 captions · synthetic data</sub>
@@ -74,7 +74,7 @@ preview and does not replace an existing research session.
 - [Known limitations](#known-limitations)
 - [Troubleshooting](#troubleshooting)
 - [Configuration](#configuration)
-- [Development](#development) and [License](#license)
+- [Development](#development), [Changelog](#changelog), [Citation](#citation), [Star History](#star-history) and [License](#license)
 
 ## Relationship to the stable release
 
@@ -739,6 +739,41 @@ More: [checks that need a licensed machine](docs/next/LIVE-CHECKS.md),
 [cross-platform notes](docs/CROSS_PLATFORM.md),
 [shared execution and concurrency](docs/shared-execution-and-concurrency.md),
 [release maintenance](docs/RELEASE.md) and the [changelog](CHANGELOG.md).
+
+## Changelog
+
+| Version | Changes | Release Date |
+| --- | --- | --- |
+| [0.2.0-next.6](https://github.com/lzhs1995/stata-workbench-next/releases/tag/v0.2.0-next.6) (pre-release) | Warm-up identity, quiet commands, Stop during start-up, Windows KILL recovery and two-session isolation. | 2026-11-12 |
+| [0.2.0-next.5](https://github.com/lzhs1995/stata-workbench-next/releases/tag/v0.2.0-next.5) (pre-release) | Isolated Next development preview with shared visible Stata sessions across up to five VS Code windows. | 2026-11-04 |
+
+Full history: [CHANGELOG.md](CHANGELOG.md) and [Releases](https://github.com/lzhs1995/stata-workbench-next/releases).
+
+## Citation
+
+If Stata Workbench Next contributes to published work, please cite it:
+
+```text
+Lu, R. (2026). Stata Workbench Next (Version 0.2.0-next.6) [Computer software]. https://github.com/lzhs1995/stata-workbench-next
+```
+
+```bibtex
+@software{Lu_Stata_Workbench_Next_2026,
+author = {Lu, Ruipeng},
+license = {AGPL-3.0-or-later},
+month = nov,
+title = {{Stata Workbench Next}},
+url = {https://github.com/lzhs1995/stata-workbench-next},
+version = {0.2.0-next.6},
+year = {2026}
+}
+```
+
+GitHub's "Cite this repository" button in the sidebar produces the same APA and BibTeX entries from [CITATION.cff](CITATION.cff). The project is derived from [tmonk/stata-workbench](https://github.com/tmonk/stata-workbench); CITATION.cff lists it under `references`.
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=lzhs1995/stata-workbench-next&type=Date)](https://star-history.com/#lzhs1995/stata-workbench-next&Date)
 
 ## License
 
