@@ -13,7 +13,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md) | 繁體中文
 
-[安裝](#安裝) · [快速上手](#快速上手) · [平台實測結果](#平台實測結果) · [已知限制](#已知限制)
+[安裝](#安裝) · [快速上手](#快速上手) · [平台實測結果](#平台實測結果) · [已知限制](#已知限制) · [更新紀錄](#更新紀錄) · [引用](#引用) · [Star 歷史](#star-歷史)
 
 <a href="https://www.youtube.com/watch?v=tabven3H5X4"><img src="https://i.ytimg.com/vi/tabven3H5X4/maxresdefault.jpg" alt="觀看 Next 開發線預覽" width="560"></a>
 <br><sub>兩個 Stata 會話能同時跑嗎？Stata Workbench Next 開發線預覽（1:36）· English / 繁體中文字幕 · 合成資料</sub>
@@ -65,7 +65,7 @@ Next 線新增：
 - [已知限制](#已知限制)
 - [疑難排解](#疑難排解)
 - [設定](#設定)
-- [開發](#開發)與[授權條款](#授權條款)
+- [開發](#開發)、[更新紀錄](#更新紀錄)、[引用](#引用)、[Star 歷史](#star-歷史)與[授權條款](#授權條款)
 
 ## 與穩定版的關係
 
@@ -639,6 +639,41 @@ pre-flight 補丁測試只接受未打補丁或恰好打過一次補丁的本機
 [跨平台說明](docs/CROSS_PLATFORM.md)、
 [共享執行與併發](docs/shared-execution-and-concurrency.md)、
 [釋出維護](docs/RELEASE.md)和[更新紀錄](CHANGELOG.md)。
+
+## 更新紀錄
+
+| 版本 | 改動 | 發布日期 |
+| --- | --- | --- |
+| [0.2.0-next.6](https://github.com/lzhs1995/stata-workbench-next/releases/tag/v0.2.0-next.6)（預發布） | 啟動身分校驗、靜默指令、啟動階段 Stop、Windows KILL 復原與雙工作階段隔離。 | 2026-11-12 |
+| [0.2.0-next.5](https://github.com/lzhs1995/stata-workbench-next/releases/tag/v0.2.0-next.5)（預發布） | 獨立 Next 開發線預覽版，支援最多五個 VS Code 視窗各自共享可見 Stata 工作階段。 | 2026-11-04 |
+
+完整紀錄見 [CHANGELOG.md](CHANGELOG.md)（英文）與 [Releases](https://github.com/lzhs1995/stata-workbench-next/releases)。
+
+## 引用
+
+如果 Stata Workbench Next 對已發表的研究有幫助，請引用：
+
+```text
+Lu, R. (2026). Stata Workbench Next (Version 0.2.0-next.6) [Computer software]. https://github.com/lzhs1995/stata-workbench-next
+```
+
+```bibtex
+@software{Lu_Stata_Workbench_Next_2026,
+author = {Lu, Ruipeng},
+license = {AGPL-3.0-or-later},
+month = nov,
+title = {{Stata Workbench Next}},
+url = {https://github.com/lzhs1995/stata-workbench-next},
+version = {0.2.0-next.6},
+year = {2026}
+}
+```
+
+GitHub 儲存庫側欄的「Cite this repository」按鈕會根據 [CITATION.cff](CITATION.cff) 給出相同的 APA 與 BibTeX 條目。本專案衍生自 [tmonk/stata-workbench](https://github.com/tmonk/stata-workbench)，CITATION.cff 在 `references` 中列出了它。
+
+## Star 歷史
+
+[![Star History Chart](https://api.star-history.com/svg?repos=lzhs1995/stata-workbench-next&type=Date)](https://star-history.com/#lzhs1995/stata-workbench-next&Date)
 
 ## 授權條款
 

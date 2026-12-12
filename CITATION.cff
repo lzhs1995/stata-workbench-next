@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Stata Workbench Next"
+abstract: "Isolated multi-session development preview of Stata Workbench for VS Code, letting people and external agents share visible Stata sessions in parallel windows."
+authors:
+  - family-names: Lu
+    given-names: Ruipeng
+    alias: "盧瑞鵬"
+    affiliation: "Renmin University of China"
+repository-code: "https://github.com/lzhs1995/stata-workbench-next"
+url: "https://github.com/lzhs1995/stata-workbench-next"
+license: AGPL-3.0-or-later
+version: 0.2.0-next.6
+date-released: 2026-11-12
+keywords:
+  - Stata
+  - VS Code
+  - AI agents
+  - reproducible research
+references:
+  - type: software
+    title: "stata-workbench"
+    authors:
+      - family-names: Monk
+        given-names: Thomas
+        alias: tmonk
+    repository-code: "https://github.com/tmonk/stata-workbench"
+    license: AGPL-3.0-or-later
