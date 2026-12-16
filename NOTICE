@@ -27,3 +27,7 @@ copied from it.
 No Stata binaries, Stata license files, private research datasets, or private research outputs are included in this repository.
 
 Stata is a trademark of StataCorp LLC. This project is not affiliated with or endorsed by StataCorp LLC.
+
+Figure 1 uses two VS Code window captures showing excerpts of the synthetic
+do-files. The Stata Terminal crops come from the 7 December 2026 recording
+of v0.2.0-next.6 at 00:21 and 00:52. The source view was captured separately.

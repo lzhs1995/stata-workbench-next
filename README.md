@@ -290,10 +290,10 @@ proposals) without running code.
 
 ## Features
 
-<p align="center"><img src=".github/assets/features-overview.png" width="100%" alt="Figure 1: two VS Code windows, demo-a and demo-b, run the same experiment; numbered marks show the window titles, the agent run card in each Stata Terminal, the outputs N=3 first=1 and N=5 first=10, the client run markers, the Terminal command line with Stop and the status bar"></p>
-<p align="center">Figure 1. Features overview (frames from the 2026-12-07 recording of v0.2.0-next.6 on macOS, synthetic data)</p>
+<p align="center"><a href=".github/assets/features-overview.png"><img src=".github/assets/features-overview.png" width="100%" alt="Two VS Code inputs and the recorded output from each session. In demo-a the mean is 2 and the first score is 1. In demo-b the mean is 30 and the first score is 10."></a></p>
+<p align="center">Figure 1. Two independent Stata sessions with synthetic data</p>
 
-The numbers match Figure 1.
+Read down each column. Row 01 shows the data and summary lines from each do-file, opened for review in two separate VS Code windows. Rows 02 and 03 are crops from the same macOS recording of v0.2.0-next.6 on 7 December 2026. First compare the means, then check the first score in each session.
 
 1. **Two named sessions.** demo-a and demo-b each have their own VS Code
    window, port (17601 and 17602) and Stata backend. See
@@ -303,7 +303,7 @@ The numbers match Figure 1.
    time and a Log button. See
    [One visible session for a person and agents](#one-visible-session-for-a-person-and-agents).
 3. **Same command, separate data.** `display "N=" _N " first=" score[1]`
-   returns `N=3 first=1` in demo-a and `N=5 first=10` in demo-b. In panel b
+   returns `N=3 first=1` in demo-a and `N=5 first=10` in demo-b. In row 02,
    each job first waited for the other job's marker file, then reported its own
    mean (2 and 30).
 4. **Run markers.** The agent client adds `___VERIFIED_CLIENT_<token>___` to
@@ -313,7 +313,7 @@ The numbers match Figure 1.
 5. **Terminal command line.** The person can type a command here; the square
    button is **Stop**. See [Stop, recovery and locking](#stop-recovery-and-locking).
 6. **Status bar.** **Stata: BUSY** during a run and **Stata: IDLE** when the
-   session is ready (panel c); **Stata: KILL** unlocks a locked session.
+   session is ready; **Stata: KILL** unlocks a locked session.
 
 [Bridge authentication](#bridge-authentication) and
 [reviewed agent edits](#reviewed-agent-edits-to-stata-files) are not visible in
@@ -435,7 +435,7 @@ origin in tmonk/stata-workbench. Neither repository is a GitHub fork.
 
 | | This project (Next) | tmonk/stata-workbench | hanlulong/stata-mcp | SAiO |
 | --- | --- | --- | --- | --- |
-| License | AGPL-3.0-or-later | AGPL-3.0 | MIT | MIT (`LICENSE.md`) |
+| License | AGPL-3.0-or-later | AGPL-3.0 (GitHub API)<br>AGPL-3.0-or-later ([`package.json`](https://github.com/tmonk/stata-workbench/blob/d36f7be03711fe47eb5c7cecc0048f0fa49ab825/package.json?plain=1#L7)) | MIT | MIT (`LICENSE.md`) |
 | GitHub stars (2026-12-08) | 0 | 33 | 538 | 51 |
 | Last commit on the default branch | this repository | 2026-05-10 | 2026-11-07 | 2026-11-27 |
 | Install | VSIX from GitHub Releases (pre-release) | VS Code Marketplace, Open VSX | VS Code Marketplace, Open VSX, GitHub Releases | VS Code Marketplace, Open VSX, GitHub Releases |
