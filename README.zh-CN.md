@@ -241,10 +241,10 @@ agent 客户端的其他选项：`--list-sessions` 打印注册表；`--events 0
 
 ## 功能
 
-<p align="center"><img src=".github/assets/features-overview.png" width="100%" alt="图 1：demo-a 和 demo-b 两个 VS Code 窗口跑同一个实验；编号标出窗口标题、各自 Stata Terminal 里的 agent 运行卡片、输出 N=3 first=1 与 N=5 first=10、客户端运行标记、带 Stop 的 Terminal 命令行和状态栏"></p>
-<p align="center">图 1. 功能总览（2026-12-07 在 macOS 上录制 v0.2.0-next.6 的画面帧，合成数据）</p>
+<p align="center"><a href=".github/assets/features-overview.png"><img src=".github/assets/features-overview.png" width="100%" alt="两个 VS Code 窗口中的输入和各自的终端结果。demo-a 的均值为 2，首个分数为 1。demo-b 的均值为 30，首个分数为 10。"></a></p>
+<p align="center">图 1. 两个独立的 Stata 会话使用不同的合成数据</p>
 
-编号与图 1 对应。
+沿每列往下读。第 01 行是为核对输入而在两个 VS Code 窗口中分别打开的 do 文件节选，展示生成数据和计算均值的代码。第 02、03 行截自同一次 macOS 录屏（2026 年 12 月 7 日，v0.2.0-next.6），先比较均值，再核对各自的首个分数。
 
 1. **两个具名会话。** demo-a 和 demo-b 各有自己的 VS Code 窗口、端口（17601 和
    17602）和 Stata 后端。见[多会话](#多会话)。
@@ -252,14 +252,14 @@ agent 客户端的其他选项：`--list-sessions` 打印注册表；`--events 0
    Terminal，输出卡片显示返回码、运行时长和 Log 按钮。见
    [人和 agent 共用一个看得见的会话](#人和-agent-共用一个看得见的会话)。
 3. **同一条命令，各自的数据。** `display "N=" _N " first=" score[1]` 在 demo-a 返回
-   `N=3 first=1`，在 demo-b 返回 `N=5 first=10`。图中 b 栏：两份工作先等到对方的
+   `N=3 first=1`，在 demo-b 返回 `N=5 first=10`。图中第 02 行，两份工作先等到对方的
    标记文件，再各自报出均值（2 和 30）。
 4. **运行标记。** agent 客户端在每个请求末尾加上 `___VERIFIED_CLIENT_<token>___`，
    只有这个标记和 `___CODEX_RUN_DONE_<runId>___` 都出现在原始日志里，才认这次运行。
    见[快速上手](#快速上手)。
 5. **Terminal 命令行。** 人可以在这里输入命令；方形按钮是 **Stop**。见
    [Stop、恢复与锁定](#stop恢复与锁定)。
-6. **状态栏。** 运行中显示 **Stata: BUSY**，就绪时显示 **Stata: IDLE**（c 栏）；
+6. **状态栏。** 运行中显示 **Stata: BUSY**，就绪时显示 **Stata: IDLE**；
    **Stata: KILL** 用来解锁被锁住的会话。
 
 [bridge 鉴权](#bridge-鉴权)和[agent 改 Stata 文件要经人审阅](#agent-改-stata-文件要经人审阅)
@@ -369,7 +369,7 @@ tmonk/stata-workbench。两个仓库都不是 GitHub fork。
 
 | | 本项目（Next） | tmonk/stata-workbench | hanlulong/stata-mcp | SAiO |
 | --- | --- | --- | --- | --- |
-| 许可证 | AGPL-3.0-or-later | AGPL-3.0 | MIT | MIT（`LICENSE.md`） |
+| 许可证 | AGPL-3.0-or-later | AGPL-3.0（GitHub API）<br>AGPL-3.0-or-later（[`package.json`](https://github.com/tmonk/stata-workbench/blob/d36f7be03711fe47eb5c7cecc0048f0fa49ab825/package.json?plain=1#L7)） | MIT | MIT（`LICENSE.md`） |
 | GitHub 星数（2026-12-08） | 0 | 33 | 538 | 51 |
 | 默认分支最近提交 | 本仓库 | 2026-05-10 | 2026-11-07 | 2026-11-27 |
 | 安装 | GitHub Releases 的 VSIX（预发布） | VS Code Marketplace、Open VSX | VS Code Marketplace、Open VSX、GitHub Releases | VS Code Marketplace、Open VSX、GitHub Releases |

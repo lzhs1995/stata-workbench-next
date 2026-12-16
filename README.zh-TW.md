@@ -241,10 +241,10 @@ agent 用戶端的其他選項：`--list-sessions` 列印登錄檔；`--events 0
 
 ## 功能
 
-<p align="center"><img src=".github/assets/features-overview.png" width="100%" alt="圖 1：demo-a 與 demo-b 兩個 VS Code 視窗執行同一個實驗；編號標出視窗標題、各自 Stata Terminal 裡的 agent 執行卡片、輸出 N=3 first=1 與 N=5 first=10、用戶端執行標記、帶 Stop 的 Terminal 命令列和狀態列"></p>
-<p align="center">圖 1. 功能總覽（2026-12-07 在 macOS 上錄製 v0.2.0-next.6 的畫面影格，合成資料）</p>
+<p align="center"><a href=".github/assets/features-overview.png"><img src=".github/assets/features-overview.png" width="100%" alt="兩個 VS Code 視窗的輸入和各自的終端結果。demo-a 的平均值為 2，第一筆分數為 1。demo-b 的平均值為 30，第一筆分數為 10。"></a></p>
+<p align="center">圖 1. 兩個獨立的 Stata 工作階段使用不同的合成資料</p>
 
-編號與圖 1 對應。
+沿每欄往下讀。第 01 列是為核對輸入而在兩個 VS Code 視窗中分別開啟的 do 檔節錄，顯示產生資料和計算平均值的程式碼。第 02、03 列截自同一次 macOS 錄影（2026 年 12 月 7 日，v0.2.0-next.6），先比較平均值，再核對各自的第一筆分數。
 
 1. **兩個具名工作階段。** demo-a 和 demo-b 各有自己的 VS Code 視窗、連接埠（17601 和
    17602）和 Stata 後端。見[多工作階段](#多工作階段)。
@@ -252,14 +252,14 @@ agent 用戶端的其他選項：`--list-sessions` 列印登錄檔；`--events 0
    Terminal，輸出卡片顯示回傳碼、執行時間和 Log 按鈕。見
    [人和 agent 共用一個看得見的工作階段](#人和-agent-共用一個看得見的工作階段)。
 3. **同一條命令，各自的資料。** `display "N=" _N " first=" score[1]` 在 demo-a 回傳
-   `N=3 first=1`，在 demo-b 回傳 `N=5 first=10`。圖中 b 欄：兩份工作先等到對方的標記
+   `N=3 first=1`，在 demo-b 回傳 `N=5 first=10`。圖中第 02 列，兩份工作先等到對方的標記
    檔案，再各自報出平均值（2 和 30）。
 4. **執行標記。** agent 用戶端在每個請求末尾加上 `___VERIFIED_CLIENT_<token>___`，
    只有這個標記和 `___CODEX_RUN_DONE_<runId>___` 都出現在原始記錄裡，才認定這次執行。
    見[快速上手](#快速上手)。
 5. **Terminal 命令列。** 人可以在這裡輸入命令；方形按鈕是 **Stop**。見
    [Stop、恢復與鎖定](#stop恢復與鎖定)。
-6. **狀態列。** 執行中顯示 **Stata: BUSY**，就緒時顯示 **Stata: IDLE**（c 欄）；
+6. **狀態列。** 執行中顯示 **Stata: BUSY**，就緒時顯示 **Stata: IDLE**；
    **Stata: KILL** 用來解鎖被鎖住的工作階段。
 
 [bridge 驗證身分](#bridge-驗證身分)和[agent 改 Stata 檔案要經人審閱](#agent-改-stata-檔案要經人審閱)
@@ -369,7 +369,7 @@ tmonk/stata-workbench。兩個儲存庫都不是 GitHub fork。
 
 | | 本專案（Next） | tmonk/stata-workbench | hanlulong/stata-mcp | SAiO |
 | --- | --- | --- | --- | --- |
-| 授權條款 | AGPL-3.0-or-later | AGPL-3.0 | MIT | MIT（`LICENSE.md`） |
+| 授權條款 | AGPL-3.0-or-later | AGPL-3.0（GitHub API）<br>AGPL-3.0-or-later（[`package.json`](https://github.com/tmonk/stata-workbench/blob/d36f7be03711fe47eb5c7cecc0048f0fa49ab825/package.json?plain=1#L7)） | MIT | MIT（`LICENSE.md`） |
 | GitHub 星數（2026-12-08） | 0 | 33 | 538 | 51 |
 | 預設分支最近提交 | 本儲存庫 | 2026-05-10 | 2026-11-07 | 2026-11-27 |
 | 安裝 | GitHub Releases 的 VSIX（預先發行） | VS Code Marketplace、Open VSX | VS Code Marketplace、Open VSX、GitHub Releases | VS Code Marketplace、Open VSX、GitHub Releases |
